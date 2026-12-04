@@ -1,0 +1,26 @@
+[package]
+name = "octopus"
+version = "1.0.0"
+edition = "2024"
+authors = ["Chris Torres"]
+license = "MIT OR Apache-2.0"
+description = "A fast, keyboard-driven Rust TUI & CLI for managing Linux hardware (Bluetooth, Network, VPN, Audio)"
+repository = "https://github.com/chris-vt/octopus"
+readme = "README.md"
+
+[dependencies]
+bluer = { version = "0.17", features = ["bluetoothd"] }
+clap = { version = "4.5", features = ["derive"] }
+crossterm = "0.29"
+futures-util = "0.3"
+ratatui = "0.30"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "process", "sync", "time"] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

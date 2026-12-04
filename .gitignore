@@ -1,0 +1,23 @@
+# Rust
+/target
+**/*.rs.bk
+*.bk
+
+# Nix / Direnv
+.direnv/
+.envrc.local*
+result
+
+# IDE & Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Local agent / assistant instructions
+GEMINI.md
